@@ -159,7 +159,7 @@ Function Backup-BraveData {
             # creates backup brave folder
             New-Item "$DestinationFolder\Browsers\Brave" -ItemType Directory -Force
             # initiates robocopy
-            $run = robocopy.exe $BravePath "$DestinationFolder\Browsers\Brave" /E /ZB /J /R:3 /W:1 /NP | ForEach-Object {
+            $run = robocopy.exe $BravePath "$DestinationFolder\Browsers\Brave" /E /ZB /J /R:1 /W:1 /NP | ForEach-Object {
                 $ErrorActionPreference = "silentlycontinue"
                 #calculate percentage
                 $i++
@@ -196,7 +196,7 @@ Function Backup-ChromeData {
             # creates google backup folder
             New-Item "$DestinationFolder\Browsers\Google" -ItemType Directory -Force
             # initiates robocopy
-            $run = robocopy.exe $ChromePath "$DestinationFolder\Browsers\Google" /E /ZB /J /R:3 /W:1 /NP | ForEach-Object {
+            $run = robocopy.exe $ChromePath "$DestinationFolder\Browsers\Google" /E /ZB /J /R:1 /W:1 /NP | ForEach-Object {
                 $ErrorActionPreference = "silentlycontinue"
                 #calculate percentage
                 $i++
@@ -232,7 +232,7 @@ Function Backup-EdgeData {
             # creates edge folder
             New-Item "$DestinationFolder\Browsers\Edge" -ItemType Directory -Force
             # initiates robocopy
-            $run = robocopy.exe $EdgePath "$DestinationFolder\Browsers\Edge" /E /ZB /J /R:3 /W:1 /NP | ForEach-Object {
+            $run = robocopy.exe $EdgePath "$DestinationFolder\Browsers\Edge" /E /ZB /J /R:1 /W:1 /NP | ForEach-Object {
                 $ErrorActionPreference = "silentlycontinue"
                 #calculate percentage
                 $i++
@@ -268,7 +268,7 @@ Function Backup-FirefoxData {
             }
             $outputBox.Focus()
             New-Item "$DestinationFolder\Browsers\Mozilla\Roaming" -ItemType Directory -Force
-            $run = robocopy.exe $FirefoxPath "$DestinationFolder\Browsers\Mozilla\Roaming" /E /ZB /J /R:3 /W:1 /NP | ForEach-Object {
+            $run = robocopy.exe $FirefoxPath "$DestinationFolder\Browsers\Mozilla\Roaming" /E /ZB /J /R:1 /W:1 /NP | ForEach-Object {
                 $ErrorActionPreference = "silentlycontinue"
                 #calculate percentage
                 $i++
@@ -289,7 +289,7 @@ Function Backup-FirefoxData {
             }
             $outputBox.Focus()
             New-Item "$DestinationFolder\Browsers\Mozilla\Local" -ItemType Directory -Force
-            $run = robocopy.exe $LocalFirefoxPath "$DestinationFolder\Browsers\Mozilla\Local" /E /ZB /J /R:3 /W:1 /NP | ForEach-Object {
+            $run = robocopy.exe $LocalFirefoxPath "$DestinationFolder\Browsers\Mozilla\Local" /E /ZB /J /R:1 /W:1 /NP | ForEach-Object {
                 $ErrorActionPreference = "silentlycontinue"
                 #calculate percentage
                 $i++
@@ -328,7 +328,7 @@ Function Backup-OperaData {
             $browsersFolder = "$DestinationFolder\Browsers"
             If (!$browsersFolder) { New-Item $browsersFolder -ItemType Directory -Force }
             # backs up opera
-            $run = robocopy.exe $OperaPath $browsersFolder /E /ZB /J /R:3 /W:1 /NP | ForEach-Object {
+            $run = robocopy.exe $OperaPath $browsersFolder /E /ZB /J /R:1 /W:1 /NP | ForEach-Object {
                 $ErrorActionPreference = "silentlycontinue"
                 #calculate percentage
                 $i++
@@ -369,7 +369,7 @@ Function Backup-WindowsLiveMailData {
             # creates mail folder
             New-Item "$DestinationFolder\Mail" -ItemType Directory -Force
             # initiates robocopy outputting to winform
-            $run = robocopy.exe $LiveMailPath "$DestinationFolder\Mail" /E /ZB /J /R:3 /W:1 /NP | ForEach-Object {
+            $run = robocopy.exe $LiveMailPath "$DestinationFolder\Mail" /E /ZB /J /R:1 /W:1 /NP | ForEach-Object {
                 $ErrorActionPreference = "silentlycontinue"
                 #calculate percentage
                 $i++
@@ -390,7 +390,7 @@ Function Backup-WindowsLiveMailData {
             }
             $outputBox.Focus()
             # initiates robocopy outputting to winform
-            $run = robocopy.exe $LiveMailContactsPath "$DestinationFolder\Mail" /E /ZB /J /R:3 /W:1 /NP | ForEach-Object {
+            $run = robocopy.exe $LiveMailContactsPath "$DestinationFolder\Mail" /E /ZB /J /R:1 /W:1 /NP | ForEach-Object {
                 $ErrorActionPreference = "silentlycontinue"
                 #calculate percentage
                 $i++
@@ -461,7 +461,7 @@ function Invoke-RoboCopy {
         }
         $outputBox.Focus()
         # initiates robocopy
-        $run = robocopy.exe $Textbox_Source.text $Textbox_Destination.Text /E /ZB /J /R:3 /W:1 /NP /XD "Application Data",
+        $run = robocopy.exe $Textbox_Source.text $Textbox_Destination.Text /E /ZB /J /R:1 /W:1 /NP /XD "Application Data",
         "Appdata" "Cookies" "Local Settings" "My Documents" "SendTo" "NetHood" "PrintHood" "Recent" "SendTo", 
         "Start Menu" "Templates" /XF "Desktop.ini" "*ntuser*" | ForEach-Object {
             $ErrorActionPreference = "silentlycontinue"
